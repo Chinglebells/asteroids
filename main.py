@@ -50,6 +50,9 @@ def main():
                     log_event("asteroid_shot")
                     asteroid.split()
                     shot.kill()
+            for other_asteroid in asteroids:
+                if asteroid != other_asteroid and asteroid.collides_with(other_asteroid):
+                    asteroid.bounce(other_asteroid)
 
         for sprite in drawable:
             sprite.draw(screen)
